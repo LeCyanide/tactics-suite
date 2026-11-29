@@ -57,6 +57,8 @@ mkdir -p /etc/caddy/conf.d
 # A Caddyfile this Caddy cannot read would take every site on the box down at
 # the restart below, so it is checked before it replaces the running one.
 (set -a; . "$ENV_FILE"; caddy validate --config "$HERE/Caddyfile" --adapter caddyfile >/dev/null)
+# validate ran as root and creates missing log files as root; Caddy could not open them.
+chown -R caddy:caddy /var/log/caddy
 install -m 644 "$HERE/Caddyfile" /etc/caddy/Caddyfile
 
 if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then
