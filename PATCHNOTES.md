@@ -13,18 +13,13 @@ Collect notes under `## Unreleased` and rename it to the version when releasing.
 
 ## Unreleased
 
-### Changelog
-
-- The update check now tells the update server which version you are on, so we can see how many copies run each version. It sends only the version number: no id, nothing about you or your PC
-
 ### New
 
-- **Languages:** the app now speaks German, Spanish and French as well as English. Pick one under Settings → Appearance → Language; it switches straight away, and anything not yet translated stays in English
+- **New languages:** German, Spanish and French
 
 ### Changes
 
-- **Ship database:** updated for game update 15.11: New Jersey, Tōgasa, Rodina, Latouche-Tréville, Ōta, Nuit Polaire, Lodestar and New Jersey BF, plus Rodina, Tōgasa and Somers Golden
-- **New Jersey (and BF):** her support consumables reach allies within 15 km, shown as her airstrike range
+- **Ship database:** updated for game update 15.11: 11 new ships
 - **Replay reader:** damaged or deliberately malformed replay files are now refused with an error instead of using up memory or hanging the app
 
 ## 3.0.0
