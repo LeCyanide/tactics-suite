@@ -707,6 +707,44 @@
     "iconId": null
   },
   {
+    "id": "ship-new-jersey",
+    "name": "New Jersey",
+    "nation": "USA",
+    "class": "BB",
+    "tier": 10,
+    "concealment_km": 12.87,
+    "mainBatteryRange_km": 23.4,
+    "airstrikeMaxRange_km": 15,
+    "smoke": false,
+    "iconId": null,
+    "speed_kn": 35.2,
+    "rudderShift_s": 17.2,
+    "turningCircle_m": 920,
+    "consumables": [
+      {
+        "name": "Damage Control"
+      },
+      {
+        "name": "Repair Party"
+      },
+      {
+        "name": "Gun Crew Assistance"
+      },
+      {
+        "name": "Auxiliary and Torpedo Armament Assistance"
+      },
+      {
+        "name": "Engineering Crew Assistance"
+      },
+      {
+        "name": "Spotting Aircraft"
+      },
+      {
+        "name": "Catapult Fighter"
+      }
+    ]
+  },
+  {
     "id": "ship-ohio",
     "name": "Ohio",
     "nation": "USA",
@@ -800,6 +838,34 @@
     "turningCircle_m": 890,
     "engineBoostDuration_s": 180,
     "engineBoostSpeed_pct": 15
+  },
+  {
+    "id": "ship-rodina",
+    "name": "Rodina",
+    "nation": "USSR",
+    "class": "BB",
+    "tier": 10,
+    "concealment_km": 14.34,
+    "mainBatteryRange_km": 22.3,
+    "smoke": false,
+    "iconId": null,
+    "speed_kn": 29,
+    "rudderShift_s": 21.8,
+    "turningCircle_m": 1090
+  },
+  {
+    "id": "ship-rodina-golden",
+    "name": "Rodina Golden",
+    "nation": "USSR",
+    "class": "BB",
+    "tier": 10,
+    "concealment_km": 14.34,
+    "mainBatteryRange_km": 22.3,
+    "smoke": false,
+    "iconId": null,
+    "speed_kn": 29,
+    "rudderShift_s": 21.8,
+    "turningCircle_m": 1090
   },
   {
     "id": "ship-ruggiero-di-lauria",
@@ -965,6 +1031,36 @@
     "speed_kn": 29.5,
     "rudderShift_s": 10.4,
     "turningCircle_m": 940
+  },
+  {
+    "id": "ship-togasa",
+    "name": "Tōgasa",
+    "nation": "Japan",
+    "class": "BB",
+    "tier": 10,
+    "concealment_km": 12.26,
+    "mainBatteryRange_km": 21.7,
+    "torpedoRange_km": 12,
+    "smoke": false,
+    "iconId": null,
+    "speed_kn": 29.5,
+    "rudderShift_s": 15.9,
+    "turningCircle_m": 880
+  },
+  {
+    "id": "ship-togasa-golden",
+    "name": "Tōgasa Golden",
+    "nation": "Japan",
+    "class": "BB",
+    "tier": 10,
+    "concealment_km": 12.26,
+    "mainBatteryRange_km": 21.7,
+    "torpedoRange_km": 12,
+    "smoke": false,
+    "iconId": null,
+    "speed_kn": 29.5,
+    "rudderShift_s": 15.9,
+    "turningCircle_m": 880
   },
   {
     "id": "ship-vermont",
@@ -1630,6 +1726,25 @@
     "speed_kn": 34.5,
     "rudderShift_s": 8.5,
     "turningCircle_m": 860
+  },
+  {
+    "id": "ship-latouche-treville",
+    "name": "Latouche-Tréville",
+    "nation": "France",
+    "class": "CA",
+    "cruiserType": "CA",
+    "tier": 10,
+    "concealment_km": 11.62,
+    "mainBatteryRange_km": 20.1,
+    "torpedoRange_km": 9,
+    "hydro_km": 5,
+    "smoke": false,
+    "iconId": null,
+    "speed_kn": 34.5,
+    "rudderShift_s": 14.4,
+    "turningCircle_m": 870,
+    "engineBoostDuration_s": 180,
+    "engineBoostSpeed_pct": 20
   },
   {
     "id": "ship-marseille",
@@ -3287,6 +3402,25 @@
   {
     "id": "ship-somers",
     "name": "Somers",
+    "nation": "USA",
+    "class": "DD",
+    "tier": 10,
+    "concealment_km": 5.8,
+    "mainBatteryRange_km": 11.7,
+    "torpedoRange_km": 16.5,
+    "iconId": null,
+    "smoke": true,
+    "smokeRadius_km": 0.45,
+    "smokeDuration_s": 30,
+    "speed_kn": 38.6,
+    "rudderShift_s": 3.9,
+    "turningCircle_m": 620,
+    "engineBoostDuration_s": 120,
+    "engineBoostSpeed_pct": 8
+  },
+  {
+    "id": "ship-somers-golden",
+    "name": "Somers Golden",
     "nation": "USA",
     "class": "DD",
     "tier": 10,
@@ -5380,6 +5514,26 @@
     "turningCircle_m": 790
   },
   {
+    "id": "ship-ota",
+    "name": "Ōta",
+    "nation": "Japan",
+    "class": "CA",
+    "cruiserType": "CA",
+    "tier": 9,
+    "concealment_km": 9.33,
+    "mainBatteryRange_km": 13.5,
+    "torpedoRange_km": 10,
+    "smoke": true,
+    "smokeRadius_km": 0.45,
+    "smokeDuration_s": 30,
+    "iconId": null,
+    "speed_kn": 37.5,
+    "rudderShift_s": 7.9,
+    "turningCircle_m": 750,
+    "engineBoostDuration_s": 180,
+    "engineBoostSpeed_pct": 15
+  },
+  {
     "id": "ship-riga",
     "name": "Riga",
     "nation": "USSR",
@@ -6954,6 +7108,20 @@
     "turningCircle_m": 840
   },
   {
+    "id": "ship-lodestar",
+    "name": "Lodestar",
+    "nation": "UK",
+    "class": "BB",
+    "tier": 8,
+    "concealment_km": 12.6,
+    "mainBatteryRange_km": 20,
+    "smoke": false,
+    "iconId": null,
+    "speed_kn": 30,
+    "rudderShift_s": 9.7,
+    "turningCircle_m": 850
+  },
+  {
     "id": "ship-marcantonio-colonna",
     "name": "Marcantonio Colonna",
     "nation": "Italy",
@@ -7052,6 +7220,22 @@
     "speed_kn": 27.5,
     "rudderShift_s": 15.2,
     "turningCircle_m": 760
+  },
+  {
+    "id": "ship-nuit-polaire",
+    "name": "Nuit Polaire",
+    "nation": "France",
+    "class": "BB",
+    "tier": 8,
+    "concealment_km": 13.15,
+    "mainBatteryRange_km": 23.8,
+    "smoke": false,
+    "iconId": null,
+    "speed_kn": 32,
+    "rudderShift_s": 15.3,
+    "turningCircle_m": 850,
+    "engineBoostDuration_s": 180,
+    "engineBoostSpeed_pct": 8
   },
   {
     "id": "ship-odin",
