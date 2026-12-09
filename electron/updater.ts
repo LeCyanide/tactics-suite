@@ -5,9 +5,10 @@
  * .env.release) and presents the build's update token. Nothing is downloaded
  * without the user's say-so.
  *
- * Every request also says which version is asking (X-Suite-Version), so the
- * server can count running copies per version. That number is all it sends:
- * no id, nothing about the user or the machine.
+ * Update checks carry nothing but the token. The one report is reportUpdate:
+ * on the first launch after an update, the version it came from and went to,
+ * and the install kind. No id, nothing about the user or the machine, and
+ * nothing on ordinary starts.
  *
  * Two install kinds update differently:
  *  - the NSIS install goes through electron-updater, reading latest.yml and
@@ -62,8 +63,6 @@ const TIMEOUT_MESSAGE = N_('The update server could not be reached.');
 
 const feedUrl = __UPDATE_URL__.replace(/\/+$/, '');
 const authHeader = `Bearer ${__UPDATE_TOKEN__}`;
-/** Sent with every request to the update server; see the note at the top. */
-const VERSION_HEADER = 'X-Suite-Version';
 const portableExe = process.env.PORTABLE_EXECUTABLE_FILE;
 
 let getWindow: () => BrowserWindow | null = () => null;
@@ -101,7 +100,7 @@ export function initUpdater(windowGetter: () => BrowserWindow | null): void {
   autoUpdater.autoInstallOnAppQuit = true;
   autoUpdater.logger = null;
   autoUpdater.setFeedURL({ provider: 'generic', url: feedUrl });
-  autoUpdater.requestHeaders = { Authorization: authHeader, [VERSION_HEADER]: app.getVersion() };
+  autoUpdater.requestHeaders = { Authorization: authHeader };
   autoUpdater.on('download-progress', (p) => {
     stallWatch?.kick();
     if (state.status === 'downloading') setState({ ...state, percent: p.percent });
@@ -184,11 +183,26 @@ export async function installUpdate(): Promise<void> {
   if (!portableExe) autoUpdater.quitAndInstall(true, true);
 }
 
+/**
+ * Tells the update server, once, that this copy has just been updated from
+ * `from` ('' for a build too old to remember its version). The renderer calls
+ * it on the first launch after an update; a failed report is not retried.
+ */
+export async function reportUpdate(from: string): Promise<void> {
+  if (!feedUrl || !__UPDATE_TOKEN__) return;
+  const query = new URLSearchParams({ from, to: app.getVersion(), kind: portableExe ? 'portable' : 'installer' });
+  await net.fetch(`${feedUrl}/updated?${query}`, {
+    headers: { Authorization: authHeader },
+    cache: 'no-store',
+    signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
+  });
+}
+
 /* ---------------- portable ---------------- */
 
 async function authorizedFetch(file: string, signal: AbortSignal): Promise<Response> {
   const res = await net.fetch(`${feedUrl}/${encodeURIComponent(file)}`, {
-    headers: { Authorization: authHeader, [VERSION_HEADER]: app.getVersion() },
+    headers: { Authorization: authHeader },
     cache: 'no-store',
     signal,
   });

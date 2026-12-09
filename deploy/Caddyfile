@@ -11,11 +11,11 @@ import /etc/caddy/conf.d/*.caddy
 # come from /etc/caddy/wows-updates.env, which deploy/setup-vps.sh writes.
 
 #
-# Usage stats: the access log keeps no IP address and no header (the token
-# included), only time, method, path, status, size and the version the app
-# says it is (X-Suite-Version, logged as app_version). fw-suite.de's fw-stats
-# counts update checks and update downloads from it; see that repo's
-# deploy/stats/.
+# Usage stats: only the app's update report is logged, the one request it
+# makes on the first launch after an update (/updated?from=&to=&kind=).
+# Update checks, downloads and everything else are not logged. The log keeps
+# no IP address and no header (the token included). fw-suite.de's fw-stats
+# counts updates per version from it; see that repo's deploy/stats/.
 
 {$UPDATE_DOMAIN} {
 	log {
@@ -37,11 +37,13 @@ import /etc/caddy/conf.d/*.caddy
 			}
 		}
 	}
-	log_append app_version {http.request.header.X-Suite-Version}
+	@not_report not path /updated
+	log_skip @not_report
 
 	@authorized header Authorization "Bearer {$UPDATE_TOKEN}"
 
 	handle @authorized {
+		respond /updated 204
 		root * /srv/wows-updates
 		# Manifests must never be served stale; the installers are versioned.
 		@manifests path /latest.yml /portable.json /patch-notes.json

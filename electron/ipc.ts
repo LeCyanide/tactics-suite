@@ -138,6 +138,7 @@ export function registerIpc(getWindow: GetWindow): void {
   handle('update:check', () => updater.checkForUpdates());
   handle('update:download', () => updater.downloadUpdate());
   handle('update:install', () => updater.installUpdate());
+  handle('update:report', (from: unknown) => updater.reportUpdate(typeof from === 'string' ? from : ''));
   handle('storage:reveal', () => {
     shell.openPath(db.storageRoot());
     return true;
