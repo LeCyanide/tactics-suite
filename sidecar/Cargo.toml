@@ -11,8 +11,8 @@ path = "src/main.rs"
 
 [dependencies]
 # The suite's own replay parser, pinned to a commit of LeCyanide/replay-parser
-# (main, 2026-11-18). Bump `rev` to take a newer parser.
-wows-replay-parser = { git = "https://github.com/LeCyanide/replay-parser", rev = "4fc2a94d65ffd8911ebcd364d012d8c1b56ec19a" }
+# (main, 2026-12-09). Bump `rev` to take a newer parser.
+wows-replay-parser = { git = "https://github.com/LeCyanide/replay-parser", rev = "5c219b9b7d0dfee579062b1cf2d47ca326e86eb7" }
 serde_json = "1"
 
 [profile.release]
