@@ -745,6 +745,44 @@
     ]
   },
   {
+    "id": "ship-new-jersey-bf",
+    "name": "New Jersey BF",
+    "nation": "USA",
+    "class": "BB",
+    "tier": 10,
+    "concealment_km": 12.87,
+    "mainBatteryRange_km": 23.4,
+    "airstrikeMaxRange_km": 15,
+    "smoke": false,
+    "iconId": null,
+    "speed_kn": 35.2,
+    "rudderShift_s": 17.2,
+    "turningCircle_m": 920,
+    "consumables": [
+      {
+        "name": "Damage Control"
+      },
+      {
+        "name": "Repair Party"
+      },
+      {
+        "name": "Gun Crew Assistance"
+      },
+      {
+        "name": "Auxiliary and Torpedo Armament Assistance"
+      },
+      {
+        "name": "Engineering Crew Assistance"
+      },
+      {
+        "name": "Spotting Aircraft"
+      },
+      {
+        "name": "Catapult Fighter"
+      }
+    ]
+  },
+  {
     "id": "ship-ohio",
     "name": "Ohio",
     "nation": "USA",

@@ -19,8 +19,8 @@ Collect notes under `## Unreleased` and rename it to the version when releasing.
 
 ### Changes
 
-- **Ship database:** updated for game update 15.11: New Jersey, Tōgasa, Rodina, Latouche-Tréville, Ōta, Nuit Polaire and Lodestar, plus Rodina, Tōgasa and Somers Golden
-- **New Jersey:** her support consumables reach allies within 15 km, shown as her airstrike range
+- **Ship database:** updated for game update 15.11: New Jersey, Tōgasa, Rodina, Latouche-Tréville, Ōta, Nuit Polaire, Lodestar and New Jersey BF, plus Rodina, Tōgasa and Somers Golden
+- **New Jersey (and BF):** her support consumables reach allies within 15 km, shown as her airstrike range
 
 ## 3.0.0
 
