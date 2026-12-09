@@ -85,6 +85,18 @@ export function onLaunch(opts: {
   return notes.length > 0 ? { show: notes, markSeen: current } : { show: null, markSeen: current };
 }
 
+/**
+ * The version this launch was updated from, when it is the first launch after
+ * an update: '' when the earlier build was too old to remember its version.
+ * Null for a fresh install, the same version, a downgrade, or no version.
+ */
+export function updatedFrom(opts: { current: string; seen: string; freshInstall: boolean }): string | null {
+  const { current, seen, freshInstall } = opts;
+  if (compareVersions(current, current) === null) return null;
+  if (!seen) return freshInstall ? null : '';
+  return (compareVersions(seen, current) ?? 0) < 0 ? seen : null;
+}
+
 /** What the patch notes modal is opened with. */
 export interface PatchNotesArg {
   versions: VersionNotes[];

@@ -29,7 +29,7 @@ import { testReplayTimeline } from './selftest-timeline';
 import { testTimelineDiff } from './selftest-timeline-diff';
 import { testHistory } from './selftest-history';
 import { MAP_SPEED_FACTOR, formatDuration, travelTime } from '../src/lib/travel';
-import { compareVersions, notesSince, onLaunch, type VersionNotes } from '../src/lib/patchNotes';
+import { compareVersions, notesSince, onLaunch, updatedFrom, type VersionNotes } from '../src/lib/patchNotes';
 import { bundledPatchNotes } from './patch-notes.mjs';
 
 let failures = 0;
@@ -673,6 +673,14 @@ async function testPatchNotes(): Promise<void> {
   check('version with no notes: nothing shown, version marked', d.show === null && d.markSeen === '2.9.0', d);
   d = at('preview', '');
   check('not a version: nothing at all', d.show === null && d.markSeen === null, d);
+
+  const from = (current: string, seen: string, freshInstall = false) => updatedFrom({ current, seen, freshInstall });
+  check('update report: from the version seen last', from('3.1.1', '3.1.0') === '3.1.0');
+  check('update report: none on an ordinary start', from('3.1.1', '3.1.1') === null);
+  check('update report: none on a fresh install', from('3.1.1', '', true) === null);
+  check('update report: from an old build that remembered nothing', from('3.1.1', '') === '');
+  check('update report: none on a downgrade', from('3.1.0', '3.1.1') === null);
+  check('update report: none without a version', from('preview', '3.1.0') === null);
 }
 
 async function testTravelTime(): Promise<void> {

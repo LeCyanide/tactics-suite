@@ -39,7 +39,7 @@ import { dissolveFolder, openTab, placeFolder, placePage, settlePages, settleTab
 import { applyTheme } from './theme';
 import { isLanguage, N_, setActiveLanguage, t, tn } from '@/i18n/core';
 import { forgetAsset } from './assets';
-import { BUNDLED_PATCH_NOTES, onLaunch, type PatchNotesArg } from '@/lib/patchNotes';
+import { BUNDLED_PATCH_NOTES, onLaunch, updatedFrom, type PatchNotesArg } from '@/lib/patchNotes';
 import {
   createPage,
   createProject,
@@ -533,13 +533,16 @@ export const useStore = create<Store>((set, get) => {
     async offerPatchNotes(freshInstall) {
       const info = await window.api.app.info().catch(() => null);
       const { settings, modal } = get();
+      const current = String(info?.version ?? '');
       const decision = onLaunch({
         all: BUNDLED_PATCH_NOTES,
-        current: String(info?.version ?? ''),
+        current,
         seen: settings.patchNotesSeen,
         enabled: settings.showPatchNotes,
         freshInstall,
       });
+      const from = updatedFrom({ current, seen: settings.patchNotesSeen, freshInstall });
+      if (from !== null) window.api.updates.report(from).catch(() => {});
       if (decision.markSeen) get().patchSettings({ patchNotesSeen: decision.markSeen });
       if (decision.show) {
         // On top of the project picker when that opened: it comes back once the notes are closed.

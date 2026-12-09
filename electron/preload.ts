@@ -68,6 +68,7 @@ const api = {
     check: () => call<UpdateState>('update:check'),
     download: () => call<void>('update:download'),
     install: () => call<void>('update:install'),
+    report: (from: string) => call<void>('update:report', from),
     onStateChange: (cb: (s: UpdateState) => void) => {
       const listener = (_e: unknown, s: UpdateState) => cb(s);
       ipcRenderer.on('update:state', listener);
