@@ -17,6 +17,10 @@ Collect notes under `## Unreleased` and rename it to the version when releasing.
 
 - The update check now tells the update server which version you are on, so we can see how many copies run each version. It sends only the version number: no id, nothing about you or your PC
 
+### New
+
+- **Languages:** the app now speaks German, Spanish and French as well as English. Pick one under Settings → Appearance → Language; it switches straight away, and anything not yet translated stays in English
+
 ### Changes
 
 - **Ship database:** updated for game update 15.11: New Jersey, Tōgasa, Rodina, Latouche-Tréville, Ōta, Nuit Polaire, Lodestar and New Jersey BF, plus Rodina, Tōgasa and Somers Golden

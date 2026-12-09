@@ -4,6 +4,7 @@ import { ClassIcon } from './common/ClassIcon';
 import { classForSpecies } from '@/canvas/replayGlyphs';
 import { battleTimeLeft, formatClock, useReplayStore } from '@/state/replay';
 import { cssColor, type BattleEvents, type Side } from '@/replay/timeline';
+import { N_, t } from '@/i18n';
 
 /** Lineup order, as the game's own team lists sort. */
 const SPECIES_ORDER = ['AirCarrier', 'Battleship', 'Cruiser', 'Destroyer', 'Submarine'];
@@ -103,10 +104,11 @@ export function ReplayEventsPanel() {
   if (!timeline) return null;
   if (!events) {
     return (
-      <Panel title="Battle" storageKey="replayEvents">
+      <Panel title={t('Battle')} storageKey="replayEvents">
         <div className="replay-events-empty">
-          This timeline was baked before battle events existed, and rebaking it failed. Rebaking needs the game version
-          the replay was recorded on.
+          {t(
+            'This timeline was baked before battle events existed, and rebaking it failed. Rebaking needs the game version the replay was recorded on.',
+          )}
         </div>
       </Panel>
     );
@@ -120,14 +122,14 @@ export function ReplayEventsPanel() {
     .flatMap((r) => (r.kind === 'capturePoint' ? [r] : []))
     .sort((a, b) => (a.label ?? '').localeCompare(b.label ?? ''));
   const sunk = new Set(events.kills.filter((k) => k.t <= now).map((k) => k.victim));
-  const caption = events.winner && now >= timeline.battleSeconds - 1 ? (events.winner === 'ally' ? 'Victory' : 'Defeat') : null;
+  const caption = events.winner && now >= timeline.battleSeconds - 1 ? (events.winner === 'ally' ? t('Victory') : t('Defeat')) : null;
 
   return (
-    <Panel title="Battle" storageKey="replayEvents" grow flush>
+    <Panel title={t('Battle')} storageKey="replayEvents" grow flush>
       <div className="replay-score">
         <div className="replay-score-nums">
           <span className="ally">{score.ally}</span>
-          <span className="replay-score-mid">{caption ?? `of ${max}`}</span>
+          <span className="replay-score-mid">{caption ?? t('of {max}', { max })}</span>
           <span className="enemy">{score.enemy}</span>
         </div>
         <div className="replay-score-bars">
@@ -178,7 +180,13 @@ export function ReplayEventsPanel() {
                   disabled={!canTrail}
                   aria-pressed={on}
                   onClick={() => useReplayStore.getState().toggleTrail(s.id)}
-                  title={`${s.player}${canTrail ? (on ? ' · hide trail' : ' · show trail') : ' · never spotted'}`}
+                  title={
+                    canTrail
+                      ? on
+                        ? t('{player} · hide trail', { player: s.player })
+                        : t('{player} · show trail', { player: s.player })
+                      : t('{player} · never spotted', { player: s.player })
+                  }
                 >
                   <ClassIcon cls={classForSpecies(s.species ?? undefined)} size={12} color={SIDE_COLOR[side]} />
                   <span className="replay-lineup-name">
@@ -196,9 +204,9 @@ export function ReplayEventsPanel() {
         ))}
       </div>
 
-      <div className="replay-events-head">Battle events</div>
+      <div className="replay-events-head">{t('Battle events')}</div>
       <div className="replay-events" ref={feed}>
-        {shown === 0 && <div className="replay-events-empty">No kills or captures yet.</div>}
+        {shown === 0 && <div className="replay-events-empty">{t('No kills or captures yet.')}</div>}
         {rows.slice(0, shown).map((r, i) => (
           <button
             key={i}
@@ -206,7 +214,7 @@ export function ReplayEventsPanel() {
             // Newest is brightest, as in the video.
             style={{ opacity: Math.max(0.55, 1 - (shown - 1 - i) * 0.06) }}
             onClick={() => useReplayStore.getState().seek(timeline.indexAt(r.t - LEAD_SECONDS))}
-            title={`Jump to ${LEAD_SECONDS} s before this`}
+            title={t('Jump to {seconds} s before this', { seconds: LEAD_SECONDS })}
           >
             <span className="replay-event-time">{formatClock(battleTimeLeft(events, r.t) ?? r.t)}</span>
             {r.kind === 'kill' ? (
@@ -219,7 +227,11 @@ export function ReplayEventsPanel() {
               <span className="replay-event-body">
                 <span className="replay-cap-tag">{r.cap}</span>
                 <span className={r.owner ?? 'replay-event-verb'}>
-                  {r.owner === 'ally' ? 'captured by allies' : r.owner === 'enemy' ? 'captured by enemies' : 'neutralised'}
+                  {r.owner === 'ally'
+                    ? t('captured by allies')
+                    : r.owner === 'enemy'
+                      ? t('captured by enemies')
+                      : t('neutralised')}
                 </span>
               </span>
             )}
@@ -236,9 +248,9 @@ export function ReplayEventsPanel() {
  */
 function KillMark({ cause, icons, sunk }: { cause: string | null; icons: Record<string, string>; sunk: boolean }) {
   const icon = icons[fragIcon(cause)] ?? icons['frags'];
-  const verb = causeLabel(cause);
+  const verb = t(causeLabel(cause));
   if (icon) return <img className="replay-event-icon" src={icon} alt={verb} title={verb} />;
-  return <span className="replay-event-verb">{sunk ? 'Sunk:' : verb}</span>;
+  return <span className="replay-event-verb">{sunk ? t('Sunk:') : verb}</span>;
 }
 
 function ShipLabel({ ship }: { ship?: Ship }) {
@@ -262,29 +274,29 @@ function causeLabel(cause: string | null): string {
   switch (cause) {
     case 'TORPEDO':
     case 'TBOMB':
-      return 'torpedoed';
+      return N_('torpedoed');
     case 'BURNING':
-      return 'burned';
+      return N_('burned');
     case 'FLOOD':
-      return 'flooded';
+      return N_('flooded');
     case 'RAM':
-      return 'rammed';
+      return N_('rammed');
     case 'BOMB':
     case 'SKIP_BOMB':
-      return 'bombed';
+      return N_('bombed');
     case 'ROCKET':
-      return 'rocketed';
+      return N_('rocketed');
     case 'DBOMB':
     case 'ADBOMB':
-      return 'depth-charged';
+      return N_('depth-charged');
     case 'DETONATE':
-      return 'detonated';
+      return N_('detonated');
     case 'SEA_MINE':
-      return 'mined';
+      return N_('mined');
     case 'ATBA':
-      return 'sank (secondaries)';
+      return N_('sank (secondaries)');
     default:
-      return 'sank';
+      return N_('sank');
   }
 }
 
