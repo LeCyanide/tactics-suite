@@ -11,6 +11,12 @@ item under it one note. Use `### Changelog` for what is finished and
 
 Collect notes under `## Unreleased` and rename it to the version when releasing.
 
+## 3.1.1
+
+### Changes
+
+- Bug fixes
+
 ## 3.1.0
 
 ### New
